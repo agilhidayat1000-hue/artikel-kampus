@@ -21,7 +21,7 @@ android {
         buildConfigField(
             "String",
             "API_BASE_URL",
-            "\"https://artikel-kampus-api.vercel.app/api/\""
+            "\"https://artikel-kampus-backend.vercel.app/api/\""
         )
     }
 

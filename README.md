@@ -4,6 +4,10 @@ Aplikasi mobile Android (**Kotlin & Jetpack Compose**) untuk mengelola artikel k
 
 Dibuat untuk memenuhi **Tugas Project Pertemuan 12 — REST API, HTTP, JSON, Serialization, & Network State** (Pemrograman Mobile, Informatika UMSIDA).
 
+- **Live Backend API (Vercel)**: https://artikel-kampus-backend.vercel.app/api
+- **Health Check Endpoint**: https://artikel-kampus-backend.vercel.app/api/health
+- **Daftar Artikel Endpoint**: https://artikel-kampus-backend.vercel.app/api/posts
+
 ---
 
 ## Arsitektur Sistem
@@ -69,18 +73,18 @@ Supabase PostgreSQL Database (public.posts)
    - `SUPABASE_SERVICE_ROLE_KEY` = Service Role Key Supabase Anda
 3. Uji endpoint kesehatan:
    ```
-   GET https://<domain-vercel-anda>.vercel.app/api/health
-   GET https://<domain-vercel-anda>.vercel.app/api/posts
+   GET https://artikel-kampus-backend.vercel.app/api/health
+   GET https://artikel-kampus-backend.vercel.app/api/posts
    ```
 
 ### 3. Konfigurasi & Jalankan Aplikasi Android
 1. Buka folder `ArtikelKampus/` di **Android Studio**.
-2. Pastikan `API_BASE_URL` di `ArtikelKampus/app/build.gradle.kts` sudah mengarah ke URL Vercel Anda (diakhiri `/api/`):
+2. Pastikan `API_BASE_URL` di `ArtikelKampus/app/build.gradle.kts` mengarah ke URL Vercel Anda (diakhiri `/api/`):
    ```kotlin
    buildConfigField(
        "String",
        "API_BASE_URL",
-       "\"https://<domain-vercel-anda>.vercel.app/api/\""
+       "\"https://artikel-kampus-backend.vercel.app/api/\""
    )
    ```
 3. Sync Gradle dan jalankan aplikasi pada Emulator atau perangkat Android.

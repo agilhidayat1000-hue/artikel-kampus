@@ -27,14 +27,33 @@ export function getSupabaseClient(): SupabaseClient {
     return cachedClient;
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL?.trim();
+  const rawSupabaseUrl = process.env.SUPABASE_URL?.trim();
   const supabaseKey =
     process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
     process.env.SUPABASE_ANON_KEY?.trim();
 
-  if (!supabaseUrl || !supabaseKey) {
+  if (!rawSupabaseUrl || !supabaseKey) {
     throw new Error(
       'Konfigurasi server belum lengkap: pastikan SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY (atau SUPABASE_ANON_KEY) sudah diset di Environment Variables Vercel.'
+    );
+  }
+
+  let supabaseUrl = rawSupabaseUrl;
+  try {
+    const parsed = new URL(rawSupabaseUrl);
+    if (parsed.hostname.endsWith('.supabase.co')) {
+      supabaseUrl = parsed.origin;
+    } else if (parsed.hostname === 'supabase.com') {
+      throw new Error(
+        'SUPABASE_URL tidak valid: kamu memasukkan URL dashboard supabase.com, seharusnya Project URL berbentuk https://<project-ref>.supabase.co.'
+      );
+    }
+  } catch (err) {
+    if (err instanceof Error && err.message.startsWith('SUPABASE_URL tidak valid')) {
+      throw err;
+    }
+    throw new Error(
+      'Format SUPABASE_URL tidak valid. Pastikan berbentuk https://<project-ref>.supabase.co.'
     );
   }
 

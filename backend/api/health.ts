@@ -16,7 +16,8 @@ export default async function handler(
     const supabase = getSupabaseClient();
     const { count, error } = await supabase
       .from('posts')
-      .select('id', { count: 'exact', head: true });
+      .select('id', { count: 'exact' })
+      .limit(1);
 
     if (error) {
       sendError(res, 500, `Koneksi Supabase gagal: ${error.message}`);
