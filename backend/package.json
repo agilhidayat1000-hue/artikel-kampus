@@ -1,0 +1,20 @@
+{
+  "name": "artikel-kampus-backend",
+  "version": "1.0.0",
+  "description": "REST API Backend (Vercel Serverless Functions + Supabase) untuk aplikasi Android Artikel Kampus",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@vercel/node": "^5.1.11",
+    "typescript": "^5.8.2"
+  }
+}

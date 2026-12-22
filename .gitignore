@@ -1,0 +1,28 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Node / Vercel
+node_modules/
+.vercel/
+dist/
+
+# Android / Gradle
+*.iml
+.gradle/
+**/build/
+**/local.properties
+.idea/
+captures/
+.cxx/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
